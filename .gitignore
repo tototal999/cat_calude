@@ -20,3 +20,5 @@ AGENTS.md
 /.erpllm_*
 /tmp_*.py
 /OSS_*.md
+# Assets parked until their licence is confirmed; kept out of git and out of skins/ (which is bundled).
+/_disabled_assets/
