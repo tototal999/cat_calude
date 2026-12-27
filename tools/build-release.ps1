@@ -180,17 +180,19 @@ try {
         }
     }
 
-    Write-Host 'Adding user SOP to release payload'
-    if (-not (Test-Path -LiteralPath $userSopSource -PathType Leaf)) {
-        throw "User SOP was not found: $userSopSource"
+    # The user SOP deck is optional: it is generated locally and not kept in Git.
+    if (Test-Path -LiteralPath $userSopSource -PathType Leaf) {
+        Write-Host 'Adding user SOP to release payload'
+        Copy-Item -LiteralPath $userSopSource -Destination $userSopTarget -Force
+        $sourceSopHash = (Get-FileHash -LiteralPath $userSopSource -Algorithm SHA256).Hash
+        $targetSopHash = (Get-FileHash -LiteralPath $userSopTarget -Algorithm SHA256).Hash
+        if ($sourceSopHash -ne $targetSopHash) {
+            throw 'Copied user SOP did not match its source file.'
+        }
+        $verification += 'user-sop'
+    } else {
+        Write-Host 'User SOP not found; continuing without it'
     }
-    Copy-Item -LiteralPath $userSopSource -Destination $userSopTarget -Force
-    $sourceSopHash = (Get-FileHash -LiteralPath $userSopSource -Algorithm SHA256).Hash
-    $targetSopHash = (Get-FileHash -LiteralPath $userSopTarget -Algorithm SHA256).Hash
-    if ($sourceSopHash -ne $targetSopHash) {
-        throw 'Copied user SOP did not match its source file.'
-    }
-    $verification += 'user-sop'
     Write-Host 'Release verification passed.'
 } catch {
     $failure = $_

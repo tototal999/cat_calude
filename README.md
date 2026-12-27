@@ -162,7 +162,7 @@ claude-cat/
 │   ├── feature-policy-editor.html  # 功能政策管理頁
 │   ├── open-feature-policy-editor.bat
 │   ├── feature_policy_editor.py
-│   ├── sop-deck-gen.js             # 依政策產生使用者 SOP 簡報
+│   ├── sop-deck-gen.js             # 依功能開關產生使用者 SOP 簡報
 │   ├── gen-illustrations.js        # 建置期插圖產生（Gemini 影像模型）
 │   └── illustration-prompts.json   # 插圖提示詞清單
 ├── assets/illustrations/           # 產生好的插圖（進版控，重跑簡報不需再呼叫 API）
